@@ -56,7 +56,7 @@ CREATE TABLE "AdminUnit_event" (
     "endDate" timestamp with time zone NOT NULL
 );
 ```
-* **Job** - This table holds information regarding various jobs which will be created inside an event. Eg: Mentoring is a job inside GSOC-2014 event similar is Org-admin. 
+* **Job** - This table holds information regarding various jobs which will be created inside an event. Eg: Mentoring is a job inside GSOC-2014 event similar is Org-admin. Since jobs are under event, Job model has a foreign key to `Event` model
 ```
 CREATE TABLE "AdminUnit_job" (
     "id" serial NOT NULL PRIMARY KEY,
