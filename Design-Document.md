@@ -4,8 +4,8 @@ I have Django Project called `VMS` and `AdminUnit` as an app inside `VMS`.
 1. User's can register themselves as volunteers
 2. Admin can register other admin's
 3. Admin can create Events
-4. Admin can create Jobs inside events
-5. Admin can create shifts to assign jobs to volunteers
+4. Admin can create Jobs inside events, Email sent to all volunteers for new jobs created
+5. Admin can create shifts to assign jobs to volunteers, Email sent to concerned volunteer for his responsibility
 6. Search for jobs by events (To be used by Irish)
 7. Search for jobs by time (To be used by Irish)
 8. Generate Reports based on hours contributed by organization
