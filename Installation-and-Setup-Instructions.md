@@ -3,13 +3,19 @@ Following are step-wise installation instructions for setting up AdminUnit app.
 
 ### Install pip
 For all python package installation I've used pip. It can be installed by following command
-```sudo apt-get install python-pip```
+```
+sudo apt-get install python-pip
+```
 
 ### Install Django
-```sudo pip install Django==1.6.5```
+```
+sudo pip install Django==1.6.5
+```
 
 Also, there is a dependency for google-charts Django app for reporting feature. This can be installed by
-```sudo pip install django-google-charts```
+```
+sudo pip install django-google-charts
+```
 
 ### PostgreSQL
 For Database, I've used PostgreSQL. To install postgreSQL perform the following steps. These have been adapted from [Irish Medina](https://github.com/Nerdylicious/)
