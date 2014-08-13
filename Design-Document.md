@@ -1,5 +1,5 @@
 I have Django Project called `VMS` and `AdminUnit` as an app inside `VMS`.
-* 
+
 ### File Structure
 Following are the file's inside AdminUnit app.
 
@@ -13,7 +13,7 @@ Following are the file's inside AdminUnit app.
 ### Model structure
 Following are the models currently used in AdminUnit.
 
-1. Organization - This table stores the information about various organization's which are registered ABI. Volunteers/Admins also have an associated organization field in their Profile.
+* **Organization** - This table stores the information about various organization's which are registered ABI. Volunteers/Admins also have an associated organization field in their Profile.
 ````
 CREATE TABLE "AdminUnit_organization" (
     "id" serial NOT NULL PRIMARY KEY,
@@ -22,7 +22,7 @@ CREATE TABLE "AdminUnit_organization" (
     "noOfVolunteers" integer NOT NULL
 );
 ```
-2. AdminProfile - All users who will be given admin access to the system will be registered into this table. This table has a One-to-one relationship with Django's `auth` table.
+* **AdminProfile** - All users who will be given admin access to the system will be registered into this table. This table has a One-to-one relationship with Django's `auth` table.
 ```
 CREATE TABLE "AdminUnit_adminprofile" (
     "id" serial NOT NULL PRIMARY KEY,
@@ -34,7 +34,7 @@ CREATE TABLE "AdminUnit_adminprofile" (
     "phone" varchar(128) NOT NULL
 );
 ```
-3. VolunteerProfile - All volunteers will be registered in this table. This table will also have one-to-one relationship with `auth` table. **Note** : This model will be replaced by Irish's volunteer model while integration. Currently, its structure is same as AdminProfile.
+* **VolunteerProfile** - All volunteers will be registered in this table. This table will also have one-to-one relationship with `auth` table. **Note** : This model will be replaced by Irish's volunteer model while integration. Currently, its structure is same as AdminProfile.
 ```
 CREATE TABLE "AdminUnit_volunteerprofile" (
     "id" serial NOT NULL PRIMARY KEY,
@@ -46,7 +46,7 @@ CREATE TABLE "AdminUnit_volunteerprofile" (
     "phone" varchar(128) NOT NULL
 );
 ```
-4. Event - This table holds information regarding various events which will be created by admins. Eg: GSOC-2014 is an event extending from April-14 to Aug-14.
+* **Event** - This table holds information regarding various events which will be created by admins. Eg: GSOC-2014 is an event extending from April-14 to Aug-14.
 ```
 CREATE TABLE "AdminUnit_event" (
     "id" serial NOT NULL PRIMARY KEY,
@@ -56,7 +56,7 @@ CREATE TABLE "AdminUnit_event" (
     "endDate" timestamp with time zone NOT NULL
 );
 ```
-5. Job - This table holds information regarding various jobs which will be created inside an event. Eg: Mentoring is a job inside GSOC-2014 event similar is Org-admin. 
+* **Job** - This table holds information regarding various jobs which will be created inside an event. Eg: Mentoring is a job inside GSOC-2014 event similar is Org-admin. 
 ```
 CREATE TABLE "AdminUnit_job" (
     "id" serial NOT NULL PRIMARY KEY,
@@ -69,7 +69,7 @@ CREATE TABLE "AdminUnit_job" (
     UNIQUE ("event_id", "jobName")
 );
 ```
-6. Shift - This table acts like a store to store data points of the form `<event, job, volunteer, hours>` . Whenever an admin assigns a job to a volunteer or a volunteer opts for a job, The entry gets created here
+* **Shift** - This table acts like a store to store data points of the form `<event, job, volunteer, hours>` . Whenever an admin assigns a job to a volunteer or a volunteer opts for a job, The entry gets created here
 ```
 CREATE TABLE "AdminUnit_shift" (
     "id" serial NOT NULL PRIMARY KEY,
