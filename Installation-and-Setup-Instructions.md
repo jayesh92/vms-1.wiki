@@ -36,5 +36,6 @@ $> createdb -U myuser vms;
 
 In VMS Project root dir, execute the following command
 ```
-$> python manage.py syncdb
+python manage.py syncdb
 ```
+When asked for super-user cretaion, enter yes and remember the details. This is the super-user of AdminUnit app.
