@@ -39,3 +39,12 @@ In VMS Project root dir, execute the following command
 python manage.py syncdb
 ```
 When asked for super-user cretaion, enter yes and remember the details. This is the super-user of AdminUnit app.
+
+### Run Server
+
+To run the app, execute (in VMS Project root dir)
+```
+python manage.py runserver
+```
+
+Point your browser to ```127.0.0.1:8000``` or if it is a server, check the IP by ```ifconfig``` and point to `IP:8000`
