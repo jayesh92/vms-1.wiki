@@ -62,6 +62,16 @@ EMAIL_HOST_USER = 'ADMIN EMAIL'
 EMAIL_HOST_PASSWORD = 'PASSWORD'
 ```
 
+### Testing
+
+To run unit-tests, execute the command in VMS project root directory
+
+```
+python manage.py test
+```
+
+End Result must be `OK`
+
 ### Run Server
 
 To run the app, execute (in VMS Project root dir)
