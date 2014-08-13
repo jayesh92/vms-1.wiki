@@ -17,7 +17,7 @@ Also, there is a dependency for google-charts Django app for reporting feature. 
 sudo pip install django-google-charts
 ```
 
-### PostgreSQL
+### Install PostgreSQL
 For Database, I've used PostgreSQL. To install postgreSQL perform the following steps. These have been adapted from [Irish Medina](https://github.com/Nerdylicious/)
 ```
 $> sudo apt-get install postgresql
@@ -32,6 +32,17 @@ $> sudo service postgresql restart
 $> createdb -U myuser vms;
 ```
 
+### Clone Project
+
+If you don't already have git, install it by running the following command:
+```
+sudo apt-get install git
+```
+
+Clone project by executing:
+```
+git clone https://github.com/jayesh92/vms-1.git
+```
 ### Setup Django Models
 
 In VMS Project root dir, execute the following command
