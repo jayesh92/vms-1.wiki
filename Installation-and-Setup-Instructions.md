@@ -51,6 +51,17 @@ python manage.py syncdb
 ```
 When asked for super-user cretaion, enter yes and remember the details. This is the super-user of AdminUnit app.
 
+### Change configs
+
+Add email gateway settings to VMS/settings.py. Current example includes for gmail but Username and password needs to be included.
+```
+EMAIL_USE_TLS = True
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587 
+EMAIL_HOST_USER = 'ADMIN EMAIL'
+EMAIL_HOST_PASSWORD = 'PASSWORD'
+```
+
 ### Run Server
 
 To run the app, execute (in VMS Project root dir)
