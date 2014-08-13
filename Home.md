@@ -1,6 +1,6 @@
 # Volunteer Management System
 
-This page serves as the Documentation for Volunteer Manage System.
+This page serves as the Documentation for Volunteer Management System.
 
 1. [Introduction](https://github.com/jayesh92/vms-1/wiki/Introduction)
 2. [Installation Instructions](https://github.com/jayesh92/vms-1/wiki/Installation-and-Setup-Instructions)
