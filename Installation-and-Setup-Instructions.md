@@ -11,12 +11,12 @@ Also, there is a dependency for google-charts Django app for reporting feature. 
 ```sudo pip install django-google-charts```
 
 For Database, I've used PostgreSQL. To install postgreSQL perform the following steps. These have been adapted from [Irish Medina](https://github.com/Nerdylicious/)
-1. ```sudo apt-get install postgresql```
-2. ```sudo apt-get install python-psycopg2```
-3. ```sudo -u postgres psql```
-4. ```create role myuser with createrole createdb login password 'mypassword';```
-5. ```\q```
-6. ```sudo vim /etc/postgresql/x.x/main/pg_hba.conf```
+```sudo apt-get install postgresql```
+```sudo apt-get install python-psycopg2```
+```sudo -u postgres psql```
+```create role myuser with createrole createdb login password 'mypassword';```
+```\q```
+```sudo vim /etc/postgresql/x.x/main/pg_hba.conf```
 7. Change the line `local all postgres peer` to `local all postgres md5`
 8. Change the line `local all all peer` to `local all all md5`
 9. sudo service postgresql restart
