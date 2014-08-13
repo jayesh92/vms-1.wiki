@@ -9,3 +9,14 @@ Following are the file's inside AdminUnit app.
 4. **tests.py** - Contains unit-tests to test the model structures and Client tests to test the views.
 5. **urls.py** - Contains mapping of url's to view methods
 6. **views.py** - Contains methods for displaying views
+
+### Model structure
+Following are the models currently used in AdminUnit.
+
+1. Organization - This table stores the information about various organization's which are registered ABI. Volunteers/Admins also have an associated organization field in their Profile.
+`CREATE TABLE "AdminUnit_organization" (
+    "id" serial NOT NULL PRIMARY KEY,
+    "name" varchar(128) NOT NULL UNIQUE,
+    "location" varchar(128) NOT NULL,
+    "noOfVolunteers" integer NOT NULL
+);`
