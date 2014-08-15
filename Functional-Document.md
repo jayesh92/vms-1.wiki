@@ -131,6 +131,59 @@ All routes which exists in `urls.py` are actual controllers, other methods in th
     Delete's a shift with a given primary key
     """
 ```
+* **createSat**
+```
+    """ 
+    Will be used by admin to assign a shift to a volunteer
+    Each entry will be logged in SAT Table
+    Also, accordingly updates the NOVAssigned in the job table
+    """
+```
+* **sat**
+```
+    """
+    Use to Edit/Create SATs
+    Used by admin to assign shifts to voluneers
+    """
+```
+* **allSats**
+```
+    """
+    Controller for all SATs views
+    """
+```
+* **deleteSat**
+```
+    """
+    Deletes a SAT with given pk
+    """
+```
+* **wlt**
+```
+    """
+    Use to Edit/Create WLTs
+    Used by admin to log hours of any voluneers
+    Used by volunteer to lof only their hours
+    """
+```
+* **allWlts**
+```
+    """
+    Controller for all WLTs views
+    """
+```
+* **deleteWlt**
+```
+    """
+    Delete's a WLT with a given primary key
+    """
+```
+* **mySats**
+```
+    """
+    Used by volunteers to see SATs which have been assigned to them
+    """
+```
 * **reportHoursByOrg**
 ```
     """
