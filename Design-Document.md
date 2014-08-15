@@ -9,13 +9,17 @@ Old versions of Requirement Docs, Timeline, Schema can be found at [Link](https:
 2. Admin can register other admin's
 3. Admin can create Events
 4. Admin can create Jobs inside events, Email sent to all volunteers for new jobs created
-5. Admin can create shifts to assign jobs to volunteers, Email sent to concerned volunteer for his responsibility
-6. Search for jobs by events (To be used by Irish)
-7. Search for jobs by time (To be used by Irish)
-8. Generate Reports based on hours contributed by organization
-9. Generate Reports based on hours contributed by organization in an event
-10. Generate Reports based on hours contributed by organization by time
-11. Generate Reports based on hours contributed by volunteer's inside an organization
+5. Admin can create shifts as division of job,
+6. Admin can assign a SAT entry to volunteer,  Email sent to concerned volunteer for his responsibility
+7. Search for jobs by events (To be used by Irish)
+8. Search for jobs by time (To be used by Irish)
+9. Volunteer can log their WLT entries
+10. Volunteer can see SAT's assigned to them
+11. Volunteer can see their WLT's
+12. Generate Reports based on hours contributed by organization
+13. Generate Reports based on hours contributed by organization in an event
+14. Generate Reports based on hours contributed by organization by time
+15. Generate Reports based on hours contributed by volunteer's inside an organization
 
 ### File Structure
 Following are the file's inside AdminUnit app.
@@ -86,14 +90,39 @@ CREATE TABLE "AdminUnit_job" (
     UNIQUE ("event_id", "jobName")
 );
 ```
-* **Shift** - This table acts like a store to store data points of the form `<event, job, volunteer, hours>` . Whenever an admin assigns a job to a volunteer or a volunteer opts for a job, The entry gets created here
+* **Shift** - This table stores shifts, which are like multiple copies of the job differentiated by time. This is what is assigned to Volunteer via SAT entries
 ```
 CREATE TABLE "AdminUnit_shift" (
-    "id" serial NOT NULL PRIMARY KEY,
-    "event_id" integer NOT NULL REFERENCES "AdminUnit_event" ("id") DEFERRABLE INITIALLY DEFERRED,
-    "volunteer_id" integer NOT NULL REFERENCES "AdminUnit_volunteerprofile" ("id") DEFERRABLE INITIALLY DEFERRED,
-    "job_id" integer NOT NULL REFERENCES "AdminUnit_job" ("id") DEFERRABLE INITIALLY DEFERRED,
-    "hours" integer NOT NULL,
-    UNIQUE ("event_id", "volunteer_id", "job_id")
+    "id" integer NOT NULL PRIMARY KEY,
+    "event_id" integer NOT NULL REFERENCES "AdminUnit_event" ("id"),
+    "job_id" integer NOT NULL REFERENCES "AdminUnit_job" ("id"),
+    "location" varchar(128) NOT NULL,
+    "how" varchar(128) NOT NULL,
+    "startTime" datetime NOT NULL,
+    "endTime" datetime NOT NULL,
+    UNIQUE ("event_id", "job_id", "startTime", "endTime")
+);
+```
+* **SAT** - This table logs which shift has been assigned to which Volunteer. This does not count for actual hours volunteer has worked for
+```
+CREATE TABLE "AdminUnit_sat" (
+    "id" integer NOT NULL PRIMARY KEY,
+    "shift_id" integer NOT NULL REFERENCES "AdminUnit_shift" ("id"),
+    "volunteer_id" integer NOT NULL REFERENCES "AdminUnit_volunteerprofile" ("id"),     "startTime" datetime NOT NULL,
+    "endTime" datetime NOT NULL, 
+    "hours" real NOT NULL, 
+    UNIQUE ("shift_id", "volunteer_id")
+);
+```
+* **WLT** - This table actually helps the volunteer to log hours in a Shift. This is the hours for which a volunteer is rewarded for
+```
+CREATE TABLE "AdminUnit_wlt" (
+    "id" integer NOT NULL PRIMARY KEY,
+    "shift_id" integer NOT NULL REFERENCES "AdminUnit_shift" ("id"),
+    "volunteer_id" integer NOT NULL REFERENCES "AdminUnit_volunteerprofile" ("id"),
+    "startTime" datetime NOT NULL,
+    "endTime" datetime NOT NULL,
+    "hours" real NOT NULL,
+    UNIQUE ("shift_id", "volunteer_id")
 );
 ```
