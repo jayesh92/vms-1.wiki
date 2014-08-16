@@ -1,0 +1,1 @@
+[Installation](https://github.com/jayesh92/vms-1/wiki/Installation-and-Setup-Instructions)
