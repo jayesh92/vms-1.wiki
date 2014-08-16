@@ -15,6 +15,8 @@ sudo pip install Django==1.6.5
 Also, there is a dependency for google-charts Django app for reporting feature. This can be installed by
 ```
 sudo pip install django-google-charts
+sudo pip install django-qsstats-magic
+sudo pip install python-dateutil
 ```
 
 ### Install PostgreSQL
