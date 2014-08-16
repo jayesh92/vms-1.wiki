@@ -1,1 +1,1 @@
-[Installation](https://github.com/jayesh92/vms-1/wiki/Installation-and-Setup-Instructions)
+[Installation](https://github.com/jayesh92/vms-1/wiki/Installation-and-Setup-Instructions)  |  [Design Document](https://github.com/jayesh92/vms-1/wiki/Design-Document)  |  [Functional Document](https://github.com/jayesh92/vms-1/wiki/Functional-Document)
