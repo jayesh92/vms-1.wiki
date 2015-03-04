@@ -82,4 +82,4 @@ To run the app, execute (in VMS Project root dir)
 python manage.py runserver
 ```
 
-Point your browser to ```127.0.0.1:8000``` or if it is a server, check the IP by ```ifconfig``` and point to `IP:8000`
+Point your browser to ```127.0.0.1:8000/AdminUnit``` or if it is a server, check the IP by ```ifconfig``` and point to `IP:8000`
